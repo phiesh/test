@@ -1,0 +1,31 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="Светофор">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+
+            <BoxView x:Name="RedLight" HeightRequest="70" CornerRadius="8" Color="Gray" />
+            <Label Text="Красный" HorizontalOptions="Center" />
+
+            <BoxView x:Name="YellowLight" HeightRequest="70" CornerRadius="8" Color="Gray" />
+            <Label Text="Жёлтый" HorizontalOptions="Center" />
+
+            <BoxView x:Name="GreenLight" HeightRequest="70" CornerRadius="8" Color="Gray" />
+            <Label Text="Зелёный" HorizontalOptions="Center" />
+
+            <Button x:Name="SwitchButton" Text="Переключить цвет" Clicked="OnSwitchClicked" />
+
+            <VerticalStackLayout x:Name="AutoPanel"
+                                 Spacing="10"
+                                 IsVisible="{OnPlatform WinUI=True, Android=False}">
+                <Entry x:Name="IntervalEntry" Placeholder="Интервал, секунд (1–60)" Keyboard="Numeric" />
+                <Button x:Name="StartButton" Text="Запустить" Clicked="OnStartClicked" />
+                <Button x:Name="StopButton" Text="Остановить" Clicked="OnStopClicked" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

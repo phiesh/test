@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="Викторина">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <VerticalStackLayout x:Name="QuizBlock" Spacing="8">
+                <Label x:Name="ProgressLabel" FontAttributes="Bold" />
+                <Label x:Name="QuestionLabel" FontSize="18" FontAttributes="Bold" />
+
+                <RadioButton x:Name="Option1" GroupName="answers" />
+                <RadioButton x:Name="Option2" GroupName="answers" />
+                <RadioButton x:Name="Option3" GroupName="answers" />
+
+                <Label x:Name="FeedbackLabel" />
+                <Button x:Name="NextButton" Text="Ответить" Clicked="OnNextClicked" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="ResultBlock" Spacing="8" IsVisible="False">
+                <Label x:Name="ResultLabel" FontSize="18" FontAttributes="Bold" />
+                <CollectionView x:Name="ResultList" HeightRequest="320">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding}" Padding="0,6" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <Button x:Name="NewGameButton" Text="Новая игра" Clicked="OnNewGameClicked" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="ReviewBlock" Spacing="8" IsVisible="False">
+                <Label Text="Правильные ответы" FontSize="18" FontAttributes="Bold" />
+                <CollectionView x:Name="ReviewList" HeightRequest="420">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding}" Padding="0,6" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,30 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="Список дел">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="10">
+
+            <Entry x:Name="TaskEntry" Placeholder="Введите задачу" />
+            <Button Text="Добавить" Clicked="OnAddClicked" />
+
+            <CollectionView x:Name="TasksView" SelectionMode="Single" HeightRequest="320">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding Display}" Padding="6,5" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Удалить" Clicked="OnDeleteClicked" />
+
+            <Button x:Name="DoneButton"
+                    Text="Отметить как выполненную"
+                    Clicked="OnDoneClicked"
+                    IsVisible="{OnPlatform WinUI=True, Android=False}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

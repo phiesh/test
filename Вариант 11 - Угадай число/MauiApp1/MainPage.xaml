@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="Угадай число">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <Label x:Name="RangeLabel" FontAttributes="Bold" />
+
+            <VerticalStackLayout x:Name="DesktopBlock" Spacing="6">
+                <Entry x:Name="MinEntry" Placeholder="Минимум" Keyboard="Numeric" />
+                <Entry x:Name="MaxEntry" Placeholder="Максимум" Keyboard="Numeric" />
+                <Label x:Name="AttemptsLabel" />
+            </VerticalStackLayout>
+
+            <Entry x:Name="GuessEntry" Placeholder="Ваше число" Keyboard="Numeric" />
+            <Button x:Name="CheckButton" Text="Проверить" Clicked="OnCheckClicked" />
+            <Button Text="Новая игра" Clicked="OnNewGameClicked" />
+
+            <Label x:Name="HintLabel" FontSize="16" />
+            <Label x:Name="ErrorLabel" TextColor="Red" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

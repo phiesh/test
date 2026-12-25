@@ -1,0 +1,31 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="Перевод величин">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="10">
+
+            <Picker x:Name="CategoryPicker"
+                    SelectedIndexChanged="OnCategoryChanged"
+                    IsVisible="{OnPlatform WinUI=True, Android=False}" />
+
+            <Label Text="Из" />
+            <Picker x:Name="FromPicker" SelectedIndexChanged="OnUnitChanged" />
+
+            <Label Text="В" />
+            <Picker x:Name="ToPicker" SelectedIndexChanged="OnUnitChanged" />
+
+            <Entry x:Name="ValueEntry" Placeholder="Значение" Keyboard="Numeric" TextChanged="OnValueChanged" />
+
+            <Button x:Name="ConvertButton"
+                    Text="Перевести"
+                    Clicked="OnConvertClicked"
+                    IsVisible="{OnPlatform WinUI=True, Android=False}" />
+
+            <Label x:Name="ResultLabel" FontSize="20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
